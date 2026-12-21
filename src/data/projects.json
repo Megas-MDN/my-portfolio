@@ -1,0 +1,100 @@
+[
+  {
+    "title": "Project Product Search",
+    "text": "Fullstack application! By combining the product APIs from Buscapé and Mercado Livre, I have created a platform that allows you to view products from different categories and marketplaces.",
+    "imgsrc": "https://i.imgur.com/eDGfN6H.gif",
+    "view": "https://product-search-sigma.vercel.app/",
+    "source": "https://github.com/Megas-MDN/product-search"
+  },
+  {
+    "title": "Project QR-code products",
+    "text": "I have developed a platform that allows users to receive and send products in a simple way, using only the scanning of a QR code.",
+    "imgsrc": "https://i.imgur.com/Vgmgsm9.gif",
+    "view": "https://qr-code-reader-alpha.vercel.app/",
+    "source": "https://github.com/Megas-MDN/qr-code-reader"
+  },
+  {
+    "title": "Project Qr-code menu",
+    "text": "The Order and Table Management System is a full-stack application designed to optimize and simplify restaurant operations, streamlining the customer order flow to enhance service efficiency. The application offers an integrated solution for restaurants aiming to enhance customer experiences and improve internal management.",
+    "imgsrc": "https://i.imgur.com/0HaVJGv.gif",
+    "view": "https://q-menu.vercel.app/",
+    "source": "https://github.com/Megas-MDN/q-menu"
+  },
+  {
+    "title": "Authorized Series API",
+    "text": "The developed API aims to provide formatted and filtered access to the currently available options on the B3 stock exchange. It allows GET access on the /search route with various query parameters.",
+    "imgsrc": "https://i.imgur.com/wuKD66N.png",
+    "view": "https://api-series-autorizadas-b3.vercel.app/",
+    "source": "https://github.com/Megas-MDN/Api-Series-Autorizadas-B3"
+  },
+  {
+    "title": "Chat with React",
+    "text": "Simple Chat with Socket.io React application with Socket.io for real-time chat without message storage",
+    "imgsrc": "https://i.imgur.com/Y5EiZ3T.png",
+    "view": "https://chat-react-socketio-delta.vercel.app/",
+    "source": "https://github.com/Megas-MDN/chat-react-socketio"
+  },
+  {
+    "title": "API to portifolio",
+    "text": "Using node js rules along with express, I made a simple API to upload my projects, without the need to deploy all the time. The search is automatic directly from the endpoint.",
+    "imgsrc": "https://i.imgur.com/5lOKxdw.png",
+    "view": "https://api-data-portfolio.onrender.com/projects",
+    "source": "https://github.com/Megas-MDN/apiDataPortfolio"
+  },
+  {
+    "title": "NetFlix Clone",
+    "text": "In this project I built a netflix clone using the tmdb api to make the data requests, I also used custom hooks to avoid repeating the same codes and finally the deploy was performed on the firebase hosting. The project allows the user to watch the trailers of each movie by clicking on the cards.",
+    "imgsrc": "https://i.imgur.com/DiIMLUg.png",
+    "view": "https://megaflix-4c4e7.web.app/",
+    "source": "https://github.com/Megas-MDN/Netflix-Clone"
+  },
+  {
+    "title": "Portfolio",
+    "text": "Portfolio made with react and context api, prepared to receive the cards by an external api, something that will still be implemented. This is made with lots of love and care. In this portfolio I show some showcases that I developed and have been creating in my developer career.",
+    "imgsrc": "https://i.imgur.com/aAwA0Yz.png",
+    "view": "https://megas-mdn.github.io/my-portfolio/",
+    "source": "https://github.com/Megas-MDN/my-portfolio"
+  },
+  {
+    "title": "Game quiz",
+    "text": "This is a question and answer game based on the Trivia game using React and Redux, some features of this app are: log in to the game, and in the game you have to choose one of the available answers, it is also possible configure some game options, difficulty level and amount of questions.",
+    "imgsrc": "https://i.imgur.com/L33vYne.png",
+    "view": "https://game-quiz-beta.vercel.app/",
+    "source": "https://github.com/Megas-MDN/game-quiz"
+  },
+  {
+    "title": "Online Store",
+    "text": "In this project a simplified version of an online store was created, users will be able to search for products by terms and categories in the Mercado Livre API, add and remove them from a shopping cart, view details and previous evaluations of a product, in addition to creating new evaluations.",
+    "imgsrc": "https://i.imgur.com/pED86dA.png",
+    "view": "https://online-store-iota.vercel.app/",
+    "source": "https://github.com/Megas-MDN/online-store"
+  },
+  {
+    "title": "MegTunes request API",
+    "text": "Playsongs application that consumes an itunes API and returns a list of songs, this application requires a user with validation, it also allows you to edit your profile, save songs in favorites and customize the user's avatar.",
+    "imgsrc": "https://i.imgur.com/J73PumF.png",
+    "view": "https://meg-tunes.vercel.app/",
+    "source": "https://github.com/Megas-MDN/megTunes"
+  },
+  {
+    "title": "CRUD with React form",
+    "text": "Application for creating, reading, updating and deleting information from a form. A simple app using react js with context API, with functional components. Plus a dark mode feature on all routes.",
+    "imgsrc": "https://i.imgur.com/0y5WewD.png",
+    "view": "https://crud-react-forms.vercel.app/",
+    "source": "https://github.com/Megas-MDN/crud-react-forms"
+  },
+  {
+    "title": "Site Css Grid",
+    "text": "Site built with html5 and css3 applying css grid resources with responsiveness and using the concept of mobile first. Project carried out during a course where I could deepen my styling knowledge.",
+    "imgsrc": "https://i.imgur.com/IEtojz2.png",
+    "view": "https://megas-mdn.github.io/SiteComCssGrid/",
+    "source": "https://github.com/Megas-MDN/SiteComCssGrid"
+  },
+  {
+    "title": "Blog FlexBox",
+    "text": "In this project I developed a simple blog using css with flexbox layout modeling, it was an application of a course I studied. The blog is responsive and has the concept of mobile first.",
+    "imgsrc": "https://i.imgur.com/I3P25N1.png",
+    "view": "https://megas-mdn.github.io/BlogFlexBox/",
+    "source": "https://github.com/Megas-MDN/BlogFlexBox"
+  }
+]

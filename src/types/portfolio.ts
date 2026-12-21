@@ -1,25 +1,10 @@
 export interface Project {
-  _id: string;
   title: string;
-  imgsrc: string;
   text: string;
+  /** Image/GIF URL shown on the card */
+  imgsrc: string;
+  /** Live demo URL */
   view: string;
+  /** Source code URL */
   source: string;
-}
-
-export interface OngoingProject {
-  id: string | number;
-  title: string;
-  tech: string;
-  tasks: string[];
-  source: string;
-}
-
-export interface ProjectsResponse {
-  message?: string;
-  projects: Project[];
-}
-
-export interface OngoingResponse {
-  results: OngoingProject[];
 }

@@ -35,22 +35,19 @@ src/
   App.tsx                  # routes + layout (NavBar / Footer)
   pages/                   # route-level components, re-exported from pages/index.ts
   components/              # UI components + their CSS
-  context/                 # PortfolioContext (+ usePortfolio hook) and PortfolioProvider
-  hooks/useFetchPortfolio.ts  # generic typed fetch hook (loading/error/data, abortable)
-  services/endpoints.ts    # external API URLs
-  types/portfolio.ts       # API data types
+  data/projects.json       # source of truth for the Projects page
+  data/projects.ts         # typed export of projects.json
+  types/portfolio.ts       # Project type
   assets/                  # images imported by components (hashed by Vite)
   test/setup.ts            # jest-dom matchers for Vitest
 ```
 
 ## Data
 
-Project data comes from external APIs (see `src/services/endpoints.ts`):
-
-- `urlProjects` → `{ projects: Project[] }` (repo: github.com/Megas-MDN/api-portfolio-v2)
-- `urlOnGoing` → `{ results: OngoingProject[] }` — this service (Render) is currently suspended; the UI must keep working when it fails.
-
-Consume data via `usePortfolio()` — not `useContext` directly. The provider always exposes arrays (never `undefined`).
+Projects are static: edit `src/data/projects.json` (no API, no fetching).
+Each entry: `{ title, text, imgsrc, view, source }` — see `Project` in `src/types/portfolio.ts`.
+Order in the file is the display order. `title` must be unique (used as the React key; a test enforces it).
+`projects.ts` uses `satisfies Project[]`, so a malformed entry fails `npm run build`.
 
 ## Conventions
 

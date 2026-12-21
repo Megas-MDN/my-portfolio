@@ -1,6 +1,6 @@
 # Portfólio
 
-Eu criei um portfólio em React utilizando o sistema de componentização, dividindo os componentes, páginas, context e React icons. Na página de projetos, faço uma requisição na API de projetos do repositório anexado. A metodologia foi pensada para ser mobile first e oferecer uma melhor experiência para usuários de dispositivos móveis. Em cada card do projeto, é possível ver a demonstração do projeto e o link do GitHub. Este portfólio está em constante desenvolvimento, mas a aplicação ainda está no ar com o deploy realizado no GitHub Pages.
+Eu criei um portfólio em React utilizando o sistema de componentização, dividindo os componentes, páginas, context e React icons. Os projetos exibidos ficam no arquivo `src/data/projects.json`. A metodologia foi pensada para ser mobile first e oferecer uma melhor experiência para usuários de dispositivos móveis. Em cada card do projeto, é possível ver a demonstração do projeto e o link do GitHub. Este portfólio está em constante desenvolvimento, mas a aplicação ainda está no ar com o deploy realizado no GitHub Pages.
 
 ## Tecnologias
 
@@ -16,13 +16,13 @@ npm test          # testes
 npm run lint      # lint
 ```
 
+## Adicionando projetos
+
+Edite `src/data/projects.json` e adicione um objeto com `title`, `text`, `imgsrc` (imagem/GIF), `view` (demo) e `source` (repositório). A ordem do arquivo é a ordem de exibição.
+
 ## Deploy
 
 O deploy é automático: cada push na branch `main` executa lint, testes e build via GitHub Actions e publica o resultado no GitHub Pages (`.github/workflows/deploy.yml`).
-
-## Apêndice
-
-API do portifolio :: ` https://github.com/Megas-MDN/api-portfolio-v2`
 
 ## Demonstração
 
