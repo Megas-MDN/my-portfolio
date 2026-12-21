@@ -1,28 +1,27 @@
 import "./Hero.css";
-import { Link } from "react-router";
 import Intro from "../assets/intro-bg.jpg";
 import srcImage from "../assets/my-image.png";
 
 const Hero = () => {
   return (
-    <div className="hero">
+    <section id="home" className="hero" aria-label="Introduction">
       <div className="mask">
-        <img src={Intro} alt="intro-img" className="intro-img" />
+        <img src={Intro} alt="" className="intro-img" />
       </div>
       <div className="content">
-        <img src={srcImage} alt="My-foto" className="my-image" />
+        <img src={srcImage} alt="Portrait of Megas" className="my-image" />
         <p>Hi, I'm Megas, nice to meet you</p>
         <h1>Full Stack Developer</h1>
         <div>
-          <Link to="/projects" className="btn">
+          <a href="#projects" className="btn">
             Projects
-          </Link>
-          <Link to="/contact" className="btn btn-light">
+          </a>
+          <a href="#contact" className="btn btn-light">
             Contact
-          </Link>
+          </a>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

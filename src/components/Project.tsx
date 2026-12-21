@@ -7,15 +7,15 @@ const Project = ({ title, imgsrc, text, view, source }: ProjectProps) => {
   return (
     <div className="project-card">
       <img src={imgsrc} alt={title} />
-      <h2 className="project-title">{title}</h2>
+      <h3 className="project-title">{title}</h3>
       <div className="pro-details">
         <p>{text}</p>
         <div className="pro-btns">
           <a className="btn" href={view} rel="noreferrer" target="_blank">
-            view
+            view<span className="sr-only"> {title}</span>
           </a>
-          <a className="btn" href={source} rel="noreferrer" target="_blank" aria-label="Source code">
-            <FaGithub size={25} />
+          <a className="btn" href={source} rel="noreferrer" target="_blank" aria-label={`Source code of ${title}`}>
+            <FaGithub size={25} aria-hidden="true" />
           </a>
         </div>
       </div>

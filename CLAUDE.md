@@ -1,12 +1,12 @@
 # CLAUDE.md
 
-Personal portfolio site (single-page app) deployed to GitHub Pages at
+Personal portfolio — a single scrolling landing page — deployed to GitHub Pages at
 https://megas-mdn.github.io/my-portfolio/
 
 ## Stack
 
 - React 19 + TypeScript (strict), built with Vite
-- Routing: `react-router` with **`HashRouter`** (required — GitHub Pages has no SPA fallback, so URLs look like `/my-portfolio/#/projects`)
+- No router: one page, sections reached by anchor links (`#projects`, `#about`, `#contact`)
 - Icons: `react-icons`
 - Styling: plain CSS files co-located with each component (`Component.tsx` + `Component.css`), globals in `src/index.css`
 - Tests: Vitest + Testing Library (jsdom)
@@ -31,16 +31,28 @@ Before considering a change done, run `npm run lint && npm test && npm run build
 index.html                 # Vite entry HTML (root, not public/)
 public/                    # static files copied as-is (favicons, manifest, .nojekyll)
 src/
-  main.tsx                 # createRoot + HashRouter
-  App.tsx                  # routes + layout (NavBar / Footer)
-  pages/                   # route-level components, re-exported from pages/index.ts
-  components/              # UI components + their CSS
-  data/projects.json       # source of truth for the Projects page
+  main.tsx                 # createRoot
+  App.tsx                  # page layout: NavBar, sections (Hero, Projects, About, Contact), Footer, BackToTop
+  sections.ts              # section ids + nav labels (single source for NavBar and App)
+  components/
+    Section.tsx            # <section id> wrapper with h2 title + subtitle (aria-labelledby)
+    BackToTop.tsx          # floating button, shown after 400px of scroll; scrolls up and moves focus to #top
+    NavBar.tsx             # anchor nav, active-section highlight, accessible hamburger menu
+    ...                    # content components + co-located CSS
+  hooks/
+    useActiveSection.ts    # IntersectionObserver: which section is in the middle of the viewport
+    useLegacyHashRedirect.ts  # old multi-page URLs (/#/projects) -> /#projects
+  data/projects.json       # source of truth for the Projects section
   data/projects.ts         # typed export of projects.json
   types/portfolio.ts       # Project type
   assets/                  # images imported by components (hashed by Vite)
-  test/setup.ts            # jest-dom matchers for Vitest
+  test/setup.ts            # jest-dom matchers + jsdom scroll stubs
 ```
+
+## Adding a section
+
+1. Add `{ id, label }` to `src/sections.ts` (adds the nav link).
+2. Render `<Section id=... title=... subtitle=...>` in `App.tsx` in the same order.
 
 ## Data
 
@@ -54,8 +66,8 @@ Order in the file is the display order. `title` must be unique (used as the Reac
 - Function components with typed props (`interface XProps`), default export per component file.
 - Use `import type` for type-only imports (`verbatimModuleSyntax` is on).
 - No `import React` needed (automatic JSX runtime).
-- Import router APIs from `"react-router"` (not `react-router-dom`).
-- Internal links use `<Link to="/path">`; external links use `target="_blank" rel="noreferrer"`.
+- Internal links are anchors (`<a href="#contact">`); external links use `target="_blank" rel="noreferrer"`.
+- Accessibility: one `h1` (hero); sections use `h2`, cards `h3`. Icon-only links/buttons need `aria-label` and `aria-hidden` on the icon. Decorative images get `alt=""`. Respect `prefers-reduced-motion` for animations (smooth scroll is CSS-only, in `index.css`).
 - Assets used in code: import them from `src/assets`. Files referenced by URL from `index.html` go in `public/`.
 
 ## Deploy

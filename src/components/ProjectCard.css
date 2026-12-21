@@ -1,11 +1,5 @@
 .work-container {
   width: 100%;
-  padding: 0 1rem;
-  background: black;
-}
-.project-heading {
-  text-align: center;
-  padding: 4rem 0 2rem 0;
 }
 
 .project-container {
@@ -14,7 +8,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 40px;
-  padding-bottom: 5rem;
 }
 
 .project-card {

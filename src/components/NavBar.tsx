@@ -1,56 +1,66 @@
 import "./NavBar.css";
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
 import { FaBars, FaTimes } from "react-icons/fa";
+import { sections } from "../sections";
+import useActiveSection from "../hooks/useActiveSection";
+
+const sectionIds = sections.map((s) => s.id);
 
 const NavBar = () => {
-  const [showBurger, setShowBurger] = useState(false);
-  const [color, setColor] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const active = useActiveSection(sectionIds);
 
   useEffect(() => {
-    const changeColor = () => setColor(window.scrollY >= 100);
-    window.addEventListener("scroll", changeColor);
-    return () => window.removeEventListener("scroll", changeColor);
+    const onScroll = () => setScrolled(window.scrollY >= 100);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleClick = () => setShowBurger((prev) => !prev);
-  const handleHome = () => setShowBurger(false);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <div className={color ? "header header-bg" : "header"}>
-      <Link to="/">
-        <h1 onClick={handleHome}>Welcome to my Portfolio</h1>
-      </Link>
-      <ul className={showBurger ? "nav-menu active" : "nav-menu"}>
-        <li>
-          <Link to="/" onClick={handleClick}>
-            Home
-          </Link>
-        </li>
-        <li>
-          <Link to="/projects" onClick={handleClick}>
-            Projects
-          </Link>
-        </li>
-        <li>
-          <Link to="/about" onClick={handleClick}>
-            About
-          </Link>
-        </li>
-        <li>
-          <Link to="/contact" onClick={handleClick}>
-            Contact
-          </Link>
-        </li>
-      </ul>
-      <div className="hamburger" onClick={handleClick}>
-        {showBurger ? (
-          <FaTimes size={30} style={{ color: "white" }} />
-        ) : (
-          <FaBars size={30} style={{ color: "white" }} />
-        )}
-      </div>
-    </div>
+    <header className={scrolled ? "header header-bg" : "header"}>
+      <a href="#home" className="brand" onClick={closeMenu}>
+        Welcome to my Portfolio
+      </a>
+      <nav aria-label="Main">
+        <ul id="nav-menu" className={menuOpen ? "nav-menu active" : "nav-menu"}>
+          {sections.map(({ id, label }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                onClick={closeMenu}
+                className={active === id ? "current" : undefined}
+                aria-current={active === id ? "true" : undefined}
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <button
+        type="button"
+        className="hamburger"
+        onClick={() => setMenuOpen((open) => !open)}
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={menuOpen}
+        aria-controls="nav-menu"
+      >
+        {menuOpen ? <FaTimes size={30} aria-hidden="true" /> : <FaBars size={30} aria-hidden="true" />}
+      </button>
+    </header>
   );
 };
 

@@ -5,7 +5,7 @@ import { MdOutlineMail } from "react-icons/md";
 
 const Footer = () => {
   return (
-    <div className="footer">
+    <footer className="footer">
       <div className="footer-container">
         <div className="left">
           <div className="location">
@@ -43,6 +43,7 @@ const Footer = () => {
             <a
               href="https://github.com/Megas-MDN"
               className="link-github"
+              aria-label="GitHub"
               rel="noreferrer"
               target={"_blank"}
             >
@@ -55,6 +56,7 @@ const Footer = () => {
             <a
               href="https://www.linkedin.com/in/melquisedeque-megas-do-nascimento/"
               className="link-linkedin"
+              aria-label="LinkedIn"
               rel="noreferrer"
               target={"_blank"}
             >
@@ -68,6 +70,7 @@ const Footer = () => {
             <a
               href="https://www.instagram.com/megasdev/"
               className="link-instagram"
+              aria-label="Instagram"
               rel="noreferrer"
               target={"_blank"}
             >
@@ -80,7 +83,7 @@ const Footer = () => {
           </div>
         </div>
       </div>
-    </div>
+    </footer>
   );
 };
 

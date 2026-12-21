@@ -1,10 +1,10 @@
 # Portfólio
 
-Eu criei um portfólio em React utilizando o sistema de componentização, dividindo os componentes, páginas, context e React icons. Os projetos exibidos ficam no arquivo `src/data/projects.json`. A metodologia foi pensada para ser mobile first e oferecer uma melhor experiência para usuários de dispositivos móveis. Em cada card do projeto, é possível ver a demonstração do projeto e o link do GitHub. Este portfólio está em constante desenvolvimento, mas a aplicação ainda está no ar com o deploy realizado no GitHub Pages.
+Eu criei um portfólio em React no formato de página única (landing page), com seções de projetos, sobre e contato, navegação por âncoras e botão de voltar ao topo. Os projetos exibidos ficam no arquivo `src/data/projects.json`. A metodologia foi pensada para ser mobile first e oferecer uma melhor experiência para usuários de dispositivos móveis. Em cada card do projeto, é possível ver a demonstração do projeto e o link do GitHub. Este portfólio está em constante desenvolvimento, mas a aplicação ainda está no ar com o deploy realizado no GitHub Pages.
 
 ## Tecnologias
 
-React 19, TypeScript, Vite, React Router, React Icons, Vitest + Testing Library.
+React 19, TypeScript, Vite, React Icons, Vitest + Testing Library.
 
 ## Rodando localmente
 
