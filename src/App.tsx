@@ -1,13 +1,12 @@
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router";
 import Footer from "./components/Footer";
 import NavBar from "./components/NavBar";
-import ProtifolioProvider from "./context/ProtifolioProvider";
-import "./index.css";
+import PortfolioProvider from "./context/PortfolioProvider";
 import { Home, About, Contact, Projects, NotFound } from "./pages";
 
 function App() {
   return (
-    <ProtifolioProvider>
+    <PortfolioProvider>
       <NavBar />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -17,7 +16,7 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
-    </ProtifolioProvider>
+    </PortfolioProvider>
   );
 }
 

@@ -1,4 +1,3 @@
-import React from "react";
 import CardSimple from "../components/CardSimple";
 import Hero2 from "../components/Hero2";
 import ProjectCard from "../components/ProjectCard";

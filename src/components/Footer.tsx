@@ -1,4 +1,3 @@
-import React from "react";
 import "./Footer.css";
 import { FaHome, FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 import { BsWhatsapp } from "react-icons/bs";

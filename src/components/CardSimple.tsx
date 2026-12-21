@@ -1,16 +1,15 @@
 import "./CardSimple.css";
-import React, { useContext } from "react";
 import Card from "./Card";
-import PortifolioContext from "../context/PortifolioContext";
+import { usePortfolio } from "../context/PortfolioContext";
 
 const CardSimple = () => {
-  const { onGoingData, ongoingLoading } = useContext(PortifolioContext);
+  const { onGoingData, ongoingLoading } = usePortfolio();
 
   return (
     <div className="card-simple">
       {ongoingLoading && <div className="loading"></div>}
       <div className="card-container">
-        {[...(onGoingData || [])].reverse().map((card, i) => (
+        {[...onGoingData].reverse().map((card, i) => (
           <Card key={`${card.id}${card.title}${i}`} {...card} />
         ))}
       </div>

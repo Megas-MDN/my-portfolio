@@ -1,13 +1,7 @@
-import React from "react";
 import Hero from "../components/Hero";
 
-
 const Home = () => {
-  return <>
-  
-  <Hero />
-
-  </>;
+  return <Hero />;
 };
 
 export default Home;
