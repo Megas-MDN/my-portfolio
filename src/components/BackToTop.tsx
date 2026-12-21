@@ -1,10 +1,13 @@
 import "./BackToTop.css";
 import { useEffect, useState } from "react";
-import { FaArrowUp } from "react-icons/fa";
+import { LuArrowUp } from "react-icons/lu";
+import { useI18n } from "../i18n/I18nContext";
+import { scrollToTarget } from "../motion/smoothScroll";
 
 const SHOW_AFTER_PX = 400;
 
 const BackToTop = () => {
+  const { t } = useI18n();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -14,18 +17,11 @@ const BackToTop = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleClick = () => {
-    // Smoothness is controlled by CSS `scroll-behavior` (disabled for reduced motion)
-    window.scrollTo({ top: 0 });
-    // Move keyboard focus back to the top so the next Tab starts from the header
-    document.getElementById("top")?.focus({ preventScroll: true });
-  };
-
   if (!visible) return null;
 
   return (
-    <button type="button" className="back-to-top" onClick={handleClick} aria-label="Back to top">
-      <FaArrowUp size={22} aria-hidden="true" />
+    <button type="button" className="back-to-top" onClick={() => scrollToTarget("top")} aria-label={t.a11y.backToTop}>
+      <LuArrowUp size={22} aria-hidden="true" />
     </button>
   );
 };

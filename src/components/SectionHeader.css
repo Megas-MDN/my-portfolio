@@ -1,0 +1,56 @@
+.section-header {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--label-col) 1fr;
+  gap: 2rem;
+  padding-top: 2.5rem;
+  margin-bottom: 3.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.section-header-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: var(--ink-muted);
+}
+
+.section-header-num {
+  color: var(--pen);
+}
+
+/* registration cross on the top rule, like a printer's mark */
+.section-header-cross {
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  width: 17px;
+  height: 17px;
+  background:
+    linear-gradient(var(--ink-faint), var(--ink-faint)) center / 1px 100% no-repeat,
+    linear-gradient(var(--ink-faint), var(--ink-faint)) center / 100% 1px no-repeat;
+}
+
+.section-header h2 {
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  max-width: 18ch;
+}
+
+.section-header-intro {
+  margin-top: 1.25rem;
+  max-width: 56ch;
+  color: var(--ink-muted);
+  font-size: 1.2rem;
+}
+
+@media (max-width: 800px) {
+  .section-header {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .section-header-label {
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+}

@@ -1,0 +1,157 @@
+.experience {
+  padding: 6rem 0 2rem;
+}
+
+.exp-steps {
+  counter-reset: step;
+}
+
+.exp-step {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: 4rem 0;
+}
+
+.exp-card {
+  position: relative;
+  width: min(560px, 100%);
+  padding: 1.75rem 1.75rem 1.5rem 2.5rem;
+  background:
+    /* red notebook margin */
+    linear-gradient(to right, transparent 1.4rem, rgba(255, 107, 122, 0.35) 1.4rem, rgba(255, 107, 122, 0.35) calc(1.4rem + 1px), transparent calc(1.4rem + 1px)),
+    /* ruled lines */
+    repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), rgba(233, 228, 218, 0.05) calc(var(--line) - 1px) var(--line)),
+    var(--paper-glass);
+  border: 1px solid var(--rule-strong);
+  backdrop-filter: blur(8px);
+  line-height: var(--line);
+}
+
+.exp-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.exp-count {
+  color: var(--pen);
+}
+
+.exp-period {
+  color: var(--ink-muted);
+  letter-spacing: 0.12em;
+}
+
+.exp-company {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  line-height: 1.1;
+}
+
+.exp-latest {
+  font-size: 1.45rem;
+  transform: rotate(-4deg);
+}
+
+.exp-role {
+  margin-top: 0.25rem;
+  font-style: italic;
+  color: var(--gold);
+  font-size: 1.15rem;
+}
+
+.exp-location {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.35rem;
+  color: var(--ink-muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+}
+
+.exp-coords {
+  color: var(--ink-faint);
+}
+
+.exp-context {
+  margin-top: 1rem;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.exp-highlights {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.exp-highlights li {
+  position: relative;
+  padding-left: 1.3rem;
+  font-size: 1.05rem;
+}
+
+.exp-highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(var(--line) / 2);
+  width: 0.65rem;
+  height: 1px;
+  background: var(--gold);
+}
+
+.exp-stack {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--rule-strong);
+}
+
+.exp-stack-label {
+  color: var(--ink-faint);
+  font-size: 0.6rem;
+}
+
+.exp-stack ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.exp-stack li {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--rule-strong);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  /* leave a window above each card so the map (and the new arc) shows through */
+  .exp-step {
+    min-height: auto;
+    padding: 55svh 0 2rem;
+  }
+
+  .exp-step:first-child {
+    padding-top: 40svh;
+  }
+
+  .exp-card {
+    padding-right: 1.25rem;
+  }
+
+  .exp-company {
+    flex-wrap: wrap;
+  }
+}

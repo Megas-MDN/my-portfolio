@@ -1,0 +1,100 @@
+.skills {
+  padding: 8rem 0 6rem;
+}
+
+/* A ruled ledger table, double rule at the top and bottom */
+.ledger {
+  overflow-x: auto;
+  background: var(--paper-glass);
+  backdrop-filter: blur(6px);
+  border-top: 3px double var(--rule-strong);
+  border-bottom: 3px double var(--rule-strong);
+}
+
+.ledger table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ledger thead th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink-faint);
+  font-size: 0.65rem;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.ledger tbody tr {
+  border-bottom: 1px solid var(--rule);
+  transition: background 0.2s ease;
+}
+
+.ledger tbody tr:last-child {
+  border-bottom: none;
+}
+
+.ledger tbody tr:hover {
+  background: rgba(248, 217, 15, 0.04);
+}
+
+.ledger td,
+.ledger tbody th {
+  padding: 1.1rem 1rem;
+  vertical-align: top;
+  text-align: left;
+}
+
+.ledger-num {
+  width: 3.5rem;
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--pen);
+}
+
+.ledger tbody th {
+  width: 14rem;
+  font-weight: 500;
+  color: var(--gold);
+  line-height: 2;
+}
+
+.ledger-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0;
+  font-size: 1.1rem;
+}
+
+.ledger-items li:not(:last-child)::after {
+  content: "·";
+  margin: 0 0.6rem;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 700px) {
+  .ledger thead {
+    display: none;
+  }
+
+  .ledger tbody tr {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    padding: 1rem 0.75rem;
+  }
+
+  .ledger td,
+  .ledger tbody th {
+    padding: 0;
+  }
+
+  .ledger tbody th {
+    width: auto;
+  }
+
+  .ledger-num {
+    grid-row: span 2;
+    width: auto;
+  }
+}

@@ -8,6 +8,8 @@ export default defineConfig({
   plugins: [react()],
   build: {
     outDir: "dist",
+    // three.js lives in its own lazy chunk (src/scene/MapScene.ts), loaded after first paint
+    chunkSizeWarningLimit: 600,
   },
   test: {
     environment: "jsdom",

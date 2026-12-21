@@ -1,28 +1,25 @@
 import { useEffect, useState } from "react";
 
-/** Returns the id of the section currently in the middle of the viewport. */
-function useActiveSection(ids: readonly string[]): string {
-  const [active, setActive] = useState(ids[0]);
+/**
+ * Returns the id (or data-scene value) of the element currently crossing the
+ * vertical middle of the viewport.
+ */
+function useActiveSection(selector: string, attr: "id" | "data-scene" = "id"): string {
+  const [active, setActive] = useState("");
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
-
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
+          if (entry.isIntersecting) setActive(entry.target.getAttribute(attr) ?? "");
         }
       },
-      // A section counts as active when it crosses the vertical middle of the screen
       { rootMargin: "-50% 0px -50% 0px" },
     );
-
-    for (const id of ids) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
+    document.querySelectorAll(selector).forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [ids]);
+  }, [selector, attr]);
 
   return active;
 }

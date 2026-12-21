@@ -1,0 +1,75 @@
+.map-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.map-bg--ready {
+  opacity: 1;
+}
+
+.map-bg canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* dark veil over the whole map so text on top always wins */
+.map-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 18, 20, 0.38);
+  pointer-events: none;
+}
+
+/* No WebGL: a static field of dots so the page keeps its texture */
+.map-bg--fallback {
+  opacity: 1;
+  background-image: radial-gradient(rgba(233, 228, 218, 0.12) 1px, transparent 1.4px);
+  background-size: 14px 14px;
+  mask-image: radial-gradient(ellipse at 70% 45%, #000 10%, transparent 65%);
+}
+
+.map-labels {
+  position: absolute;
+  z-index: 1; /* above the veil */
+  inset: 0;
+  overflow: hidden;
+}
+
+.map-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: -2.2rem 0 0 0.8rem;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--pen);
+  text-shadow: var(--text-halo);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  will-change: transform;
+}
+
+.map-label--home {
+  color: var(--gold);
+}
+
+/* destinations sit west of home: put their labels on the left of the marker */
+.map-label--arc {
+  margin: 0.9rem 0 0 0;
+  translate: calc(-100% - 2.4rem) 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-bg,
+  .map-label {
+    transition: none;
+  }
+}

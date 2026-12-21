@@ -1,10 +1,10 @@
 # Portfólio
 
-Eu criei um portfólio em React no formato de página única (landing page), com seções de projetos, sobre e contato, navegação por âncoras e botão de voltar ao topo. Os projetos exibidos ficam no arquivo `src/data/projects.json`. A metodologia foi pensada para ser mobile first e oferecer uma melhor experiência para usuários de dispositivos móveis. Em cada card do projeto, é possível ver a demonstração do projeto e o link do GitHub. Este portfólio está em constante desenvolvimento, mas a aplicação ainda está no ar com o deploy realizado no GitHub Pages.
+Portfólio em página única com visual de caderno escuro e um mapa pontilhado em WebGL que acompanha a rolagem e conta minha carreira: cada experiência é um arco saindo de Cabo Frio até a cidade do time. Disponível em inglês e português. Os projetos exibidos ficam no arquivo `src/data/projects.json`. A metodologia foi pensada para ser mobile first e oferecer uma melhor experiência para usuários de dispositivos móveis. Em cada card do projeto, é possível ver a demonstração do projeto e o link do GitHub. Este portfólio está em constante desenvolvimento, mas a aplicação ainda está no ar com o deploy realizado no GitHub Pages.
 
 ## Tecnologias
 
-React 19, TypeScript, Vite, React Icons, Vitest + Testing Library.
+React 19, TypeScript, Vite, three.js, GSAP, Lenis, React Icons, Vitest + Testing Library. Mapa: Natural Earth (domínio público).
 
 ## Rodando localmente
 
@@ -16,9 +16,13 @@ npm test          # testes
 npm run lint      # lint
 ```
 
-## Adicionando projetos
+## Editando o conteúdo
 
-Edite `src/data/projects.json` e adicione um objeto com `title`, `text`, `imgsrc` (imagem/GIF), `view` (demo) e `source` (repositório). A ordem do arquivo é a ordem de exibição.
+- **Projetos:** `src/data/projects.json` — `title`, `text` (`{ en, pt }`), `imgsrc`, `view`, `source` e `featured: true` para virar destaque.
+- **Experiências:** `src/data/experience.ts` (ordem cronológica). O arco no mapa é criado automaticamente.
+- **Métricas, skills, formação e contatos:** `src/data/profile.ts`.
+- **Textos da interface:** `src/i18n/en.ts` e `src/i18n/pt.ts`.
+- **CV:** `public/cv/Melquisedeque-Nascimento-CV.pdf`.
 
 ## Deploy
 

@@ -1,0 +1,34 @@
+:root {
+  /* Paper */
+  --paper: #17181a;
+  --paper-raised: #1e2023;
+  --paper-glass: rgba(20, 21, 23, 0.95);
+  /* dark halo behind text so the map never washes it out */
+  --text-halo: 0 0 2px rgba(17, 18, 20, 1), 0 0 10px rgba(17, 18, 20, 0.95), 0 0 24px rgba(17, 18, 20, 0.85);
+  --rule: #2a2c30;
+  --rule-strong: #3a3d42;
+
+  /* Ink */
+  --ink: #f4f0e8;
+  --ink-muted: #d2ccc1;
+  --ink-faint: #9a958c;
+
+  /* Accents: the original portfolio gold + a red pen for handwritten notes */
+  --gold: #f8d90f;
+  --gold-deep: #c9ad00;
+  --on-gold: #17181a;
+  --pen: #ff6b7a;
+
+  /* Type */
+  --font-serif: "Newsreader Variable", "Newsreader", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-hand: "Caveat", "Segoe Print", cursive;
+  --font-marker: "Architects Daughter", "Caveat", cursive;
+
+  /* Layout */
+  --header-h: 72px;
+  --content-w: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --label-col: 190px;
+  --line: 28px; /* notebook line height */
+}

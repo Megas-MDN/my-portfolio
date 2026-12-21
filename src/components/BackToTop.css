@@ -2,37 +2,29 @@
   position: fixed;
   right: 1.5rem;
   bottom: 1.5rem;
-  z-index: 20;
+  z-index: 25;
   width: 52px;
   height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid white;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold);
   border-radius: 50%;
-  background: rgb(248, 217, 15);
-  color: #222;
+  background: var(--gold);
+  color: var(--on-gold);
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+  box-shadow: 3px 3px 0 var(--pen);
   animation: back-to-top-in 0.25s ease-out;
-  transition: background 0.2s, color 0.2s;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .back-to-top:hover {
-  background: #222;
-  color: white;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--pen);
 }
 
 @keyframes back-to-top-in {
   from {
     opacity: 0;
     transform: translateY(12px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .back-to-top {
-    animation: none;
-    transition: none;
   }
 }

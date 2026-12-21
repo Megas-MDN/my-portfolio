@@ -1,0 +1,50 @@
+.squiggle {
+  display: block;
+  width: 100%;
+  height: 0.5em;
+  color: var(--pen);
+}
+
+.hand-arrow {
+  width: 48px;
+  height: 32px;
+  color: var(--pen);
+}
+
+.dimension {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink-faint);
+  font-size: 0.65rem;
+}
+
+.dimension-line {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+}
+
+/* end ticks */
+.dimension-line:first-child::before,
+.dimension-line:last-child::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 1px;
+  height: 9px;
+  background: currentColor;
+}
+
+.dimension-line:first-child::before {
+  left: 0;
+}
+
+.dimension-line:last-child::after {
+  right: 0;
+}
+
+.dimension-label {
+  white-space: nowrap;
+}
